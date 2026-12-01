@@ -1,0 +1,19 @@
+# depslib dependency file v1.0
+1796139583 source:/home/hamadou/language c/Gestion de conctact/contact.c
+	"contact.h"
+
+1796134761 /home/hamadou/language c/Gestion de conctact/contact.h
+
+1796144172 source:/home/hamadou/language c/Gestion de conctact/fichier.c
+	<stdio.h>
+	<string.h>
+	"fichier.h"
+
+1796142421 /home/hamadou/language c/Gestion de conctact/fichier.h
+	"contact.h"
+
+1796144437 source:/home/hamadou/language c/Gestion de conctact/main.c
+	<stdio.h>
+	<stdlib.h>
+	"fichier.h"
+
