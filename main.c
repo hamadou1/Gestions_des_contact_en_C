@@ -18,6 +18,7 @@ int main()
     printf(" 2. voir les contactes \n");
     printf(" 3. supprimer un contacte\n");
     printf(" 4. modifier un contacte\n");
+    printf(" 5. rehcerche un contacte\n");
     printf(" 0. Quitter \n");
     printf("\nQue voulez vous faire ? :");
     scanf("%d", &choix);
@@ -34,6 +35,10 @@ int main()
             printf("\n Entrez le nom a modifier !\n");
             scanf("%s", nom_a_supprimer);
             modifier_contact(nom_a_supprimer);
+        case 5:
+            printf("\nEntrez le nom a chercher !\n");
+            scanf("%s", nom_a_supprimer);
+            chercher_contact(nom_a_supprimer);
         case 0: printf(green"   Aurevoir  \n"reset); break;
         default: printf("Choix invalid !\n"); break;
     }

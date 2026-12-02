@@ -10,5 +10,5 @@ typedef struct{
 void saisir_contact(Contact *c);
 void afficher_contact(Contact c);
 
-
+void permuter(Contact *a, Contact *b);
 #endif // CONTACT_H_INCLUDED

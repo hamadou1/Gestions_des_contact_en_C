@@ -20,20 +20,39 @@ printf(green "Contacte sauvegarde avec succes !" reset);
 //afficher les contacte
 void afficher_tous_les_contact(){
     Contact tmp;
+    Contact list[100];
+    int nb_contact=0;
+
     FILE *contacts= fopen("contacts.txt", "r");
     if(contacts==NULL){
         printf(red "Aucun contact enregistre pour le moment !" reset);
         return;
     }
-    printf("\n=============================\n");
-    printf("\n       LISTE DES CONTACT     \n");
-    printf("\n=============================\n");
 
     while(fscanf(contacts, "%s %s %s", tmp.nom,  tmp.prenom,  tmp.numero)==3){
-        afficher_contact(tmp);
+            list[nb_contact]=tmp;
+            nb_contact++;
     }
     fclose(contacts);
+    int i,j;
+
+    for(i=0; i<nb_contact-1;i++){
+        for(j=0; j<nb_contact-i-1;j++){
+            if(strcmp(list[j].nom, list[j+1].nom)>0){
+                permuter(&list[j], &list[j+1]);
+            }
+        }
+    }
+
+    printf("\n=============================\n");
+    printf("\n  LISTE DES CONTACTS TRIEES  \n");
+    printf("\n=============================\n");
+
+    for(i=0; i<nb_contact; i++){
+        afficher_contact(list[i]);
+    }
 }
+
 
 //supprimer un contact
 void supprimer_contact(char *nom_a_supprimer){
@@ -111,5 +130,31 @@ void modifier_contact(char *nom_a_modifier){
     else{
         remove("contacts_tempon.txt");
         printf(red "contacte non existant !\n"reset);
+    }
+}
+
+//la recherche d'un contacte
+void chercher_contact(char *nom_a_chercher){
+    Contact temp;
+    int trouve=0;
+
+    FILE *contacts= fopen("contacts.txt", "r");
+
+    if(contacts==NULL){
+        printf("Impossible d'effectuer la rechercher\n");
+        return;
+    }
+
+    while(fscanf(contacts, "%s  %s  %s\n", temp.nom,  temp.prenom,  temp.numero)==3){
+        if(strcmp(temp.nom, nom_a_chercher)==0){
+            trouve=1;
+            afficher_contact(temp);
+        }
+    }
+    fclose(contacts);
+
+
+    if(trouve==0){
+        printf(red"le nom est introuvable\n"reset);
     }
 }

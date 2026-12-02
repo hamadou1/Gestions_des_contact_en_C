@@ -31,6 +31,14 @@
 		<Compiler>
 			<Add option="-Wall" />
 		</Compiler>
+		<Unit filename="contact.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="contact.h" />
+		<Unit filename="fichier.c">
+			<Option compilerVar="CC" />
+		</Unit>
+		<Unit filename="fichier.h" />
 		<Unit filename="main.c">
 			<Option compilerVar="CC" />
 		</Unit>
