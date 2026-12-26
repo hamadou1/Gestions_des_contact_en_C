@@ -1,4 +1,4 @@
-# Système de gestion des contacts en C
+# Système de gestion des contactes en C
 
 Un programme en langage C permettant de gérer une liste de contacts (ajout, recherche, modification, suppression), avec sauvegarde des données dans un fichier.
 
